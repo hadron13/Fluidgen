@@ -1,0 +1,2 @@
+base_textures/water out/slop 826026ff
+base_textures/water almond_water 1122AA80
