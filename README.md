@@ -10,7 +10,9 @@ You must create a config file in order ot use fluidgen, it is a plain text file 
 
 > `input output color`
 
-Where the input and output are the directory and name of the fluids. `_still.png` and `_flow.png` textures will be automatically appended to the paths. Color must be expressed as hexadecimal in `RGBA` format.
+Where the input and output are the directory and name of the fluids. `_still.png` and `_flow.png` textures will be automatically appended to the paths. 
+
+Color must be expressed as hexadecimal in `RGBA` format.
 
 Example config file:
 
@@ -19,9 +21,15 @@ base_textures/water out/slop 826026ff
 base_textures/water almond_water 1122AA80 
 ```
 
-That configuration will generate the files `slop_still.png`, `slop_flow.png` (inside `out` directory), `almond_water_still.png` and `almond_water_flow.png` by tinting the base texture `water_still.png` and `water_flow.png` (from inside `base_textures` directory)
+That configuration will generate the files: 
+`slop_still.png`, `slop_flow.png` (inside `out` directory)
+`almond_water_still.png` and `almond_water_flow.png` 
+by tinting the base textures
+`water_still.png` and `water_flow.png` (from inside `base_textures` directory)
 
 ### 3. Execute
 Execute the program with
-`fluidgen [config file]` in Windows or `./fluidgen [config file]` in Linux
+`fluidgen [config file]` in Windows
+`./fluidgen [config file]` in Linux
+
 E.g. `./fluidgen example.txt`
