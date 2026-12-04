@@ -33,8 +33,7 @@ by tinting the base textures
 ### 3. Execute
 Execute the program with
 
-`fluidgen [config file]` in Windows
+`fluidgen [config file] [modid]` in Windows or `./fluidgen [config file] [modid]` in Linux
+E.g. `./fluidgen example.txt mymod`
 
-`./fluidgen [config file]` in Linux
-
-E.g. `./fluidgen example.txt`
+`modid` is optional. Put if you want to generate the atlas file, required for fluid textures to load in many versions.

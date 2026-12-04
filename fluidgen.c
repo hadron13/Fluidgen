@@ -12,14 +12,29 @@
 #include<time.h>
 #include<stdint.h>
 
-void make_mcmeta(char *image_filename){
-	strcat(image_filename, ".mcmeta");
-	FILE *mcmeta_file = fopen(image_filename, "w");
-	if(!mcmeta_file)
-		return;
+void make_mcmeta(char * restrict input_filename, char * restrict output_filename){
 
-	fprintf(mcmeta_file, "{\n\t\"animation\": {\n\t\t\"frametime\": 1\n\t}\n}");
-	fclose(mcmeta_file);
+	strcat(input_filename, ".mcmeta");
+	FILE *in_mcmeta_file = fopen(input_filename, "r");
+	if(!in_mcmeta_file){
+		perror("Could not open input .mcmeta file");
+		printf("%s\n", input_filename);
+		return;
+	}
+
+	strcat(output_filename, ".mcmeta");
+	FILE *out_mcmeta_file = fopen(output_filename, "w+");
+	if(!out_mcmeta_file){
+		perror("Could not create output .mcmeta file");
+		printf("%s\n", output_filename);
+		return;
+	}
+	char buf[256];
+	while(fgets(buf, 256, in_mcmeta_file))
+		fputs(buf, out_mcmeta_file);
+
+	fclose(in_mcmeta_file);
+	fclose(out_mcmeta_file);
 }
 
 void tint_image(char *input_filename, char *output_filename, uint32_t color){
@@ -93,7 +108,7 @@ int main(int argc, char **argv){
       strcat(output_buf, "_still.png");
 
       tint_image(input_buf, output_buf, color);
-      make_mcmeta(output_buf);
+      make_mcmeta(input_buf, output_buf);
 
       strcpy(input_buf, input);
       strcat(input_buf, "_flow.png");
@@ -101,7 +116,7 @@ int main(int argc, char **argv){
       strcat(output_buf, "_flow.png");
 
       tint_image(input_buf, output_buf, color);
-      make_mcmeta(output_buf);
+      make_mcmeta(input_buf, output_buf);
 
 
       char *last_slash = strrchr(output, '/');
